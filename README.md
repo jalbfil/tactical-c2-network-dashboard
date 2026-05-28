@@ -2,6 +2,10 @@
 
 Lightweight C2-style dashboard for visualizing tactical OSPF network state using FastAPI and a NetDevOps validator.
 
+<p align="center">
+  <img src="assets/dashboard-nominal.png" alt="Tactical C2 Network Dashboard showing nominal OSPF network state" width="100%">
+</p>
+
 This repository is the visual continuation of two previous projects:
 
 1. [`tactical-ospf-resilience-lab`](https://github.com/jalbfil/tactical-ospf-resilience-lab)  
@@ -39,7 +43,19 @@ the dashboard shows whether the network is:
 
 ---
 
-## 2. Topology
+## 2. Dashboard preview
+
+The MVP includes visual states for nominal, degraded and critical network conditions.
+
+| State | Screenshot | Meaning |
+|---|---|---|
+| `GREEN / NOMINAL` | [`dashboard-nominal.png`](assets/dashboard-nominal.png) | Primary path active through `HELI-ALFA` |
+| `YELLOW / DEGRADED` | [`dashboard-degraded.png`](assets/dashboard-degraded.png) | Backup path active through `HELI-CHARLIE` |
+| `RED / CRITICAL` | [`dashboard-critical.png`](assets/dashboard-critical.png) | No valid route to target |
+
+---
+
+## 3. Topology
 
 ```text
 BASE -------- HELI-ALFA
@@ -68,7 +84,7 @@ BASE -> HELI-CHARLIE -> HELI-BRAVO
 
 ---
 
-## 3. Features
+## 4. Features
 
 Current MVP:
 
@@ -92,7 +108,7 @@ Current MVP:
 
 ---
 
-## 4. Installation
+## 5. Installation
 
 ```bash
 python -m venv .venv
@@ -124,7 +140,7 @@ pip install -e .[dev]
 
 ---
 
-## 5. Run the dashboard
+## 6. Run the dashboard
 
 ```bash
 uvicorn app.main:app --reload
@@ -138,7 +154,7 @@ http://127.0.0.1:8000
 
 ---
 
-## 6. API examples
+## 7. API examples
 
 Current status:
 
@@ -178,7 +194,7 @@ curl -X POST http://127.0.0.1:8000/api/simulate/ecmp
 
 ---
 
-## 7. Run tests
+## 8. Run tests
 
 ```bash
 pytest -q
@@ -186,7 +202,7 @@ pytest -q
 
 ---
 
-## 8. Architecture
+## 9. Architecture
 
 ```text
 JSON reports / future validator execution
@@ -202,7 +218,7 @@ HTML + CSS + JavaScript dashboard
 
 ---
 
-## 9. Repository structure
+## 10. Repository structure
 
 ```text
 tactical-c2-network-dashboard/
@@ -220,6 +236,10 @@ tactical-c2-network-dashboard/
 │       ├── index.html
 │       ├── styles.css
 │       └── dashboard.js
+├── assets/
+│   ├── dashboard-nominal.png
+│   ├── dashboard-degraded.png
+│   └── dashboard-critical.png
 ├── data/
 │   ├── nominal-report.json
 │   ├── degraded-report.json
@@ -229,7 +249,8 @@ tactical-c2-network-dashboard/
 │   ├── architecture.md
 │   ├── api.md
 │   ├── operating-modes.md
-│   └── roadmap.md
+│   ├── roadmap.md
+│   └── local-mvp-validation.md
 ├── tests/
 │   ├── test_api_status.py
 │   └── test_scenario_loader.py
@@ -239,7 +260,7 @@ tactical-c2-network-dashboard/
 
 ---
 
-## 10. Professional value
+## 11. Professional value
 
 This project demonstrates:
 
