@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tactical C2 Network Dashboard</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main class="dashboard">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">C2-style network visualization</p>
+        <h1>Tactical C2 Network Dashboard</h1>
+        <p class="subtitle">Visual operator view for an OSPF tactical network validation lab.</p>
+      </div>
+      <div class="status-card" id="status-card">
+        <span class="status-label">STATUS</span>
+        <strong id="status-value">LOADING</strong>
+        <span id="state-value">...</span>
+      </div>
+    </header>
+
+    <section class="layout">
+      <section class="map-card">
+        <div class="section-heading">
+          <div>
+            <h2>Network map</h2>
+            <p id="summary">Loading dashboard status...</p>
+          </div>
+          <div class="timestamp">
+            <span>Last update</span>
+            <strong id="last-update">--:--:--</strong>
+          </div>
+        </div>
+
+        <div class="network-map" id="network-map">
+          <svg class="links" viewBox="0 0 900 500" aria-label="Network links">
+            <line id="link-BASE-ALFA" x1="170" y1="250" x2="450" y2="105" />
+            <line id="link-ALFA-BRAVO" x1="450" y1="105" x2="730" y2="250" />
+            <line id="link-BASE-CHARLIE" x1="170" y1="250" x2="450" y2="395" />
+            <line id="link-CHARLIE-BRAVO" x1="450" y1="395" x2="730" y2="250" />
+          </svg>
+
+          <div class="node base" id="node-BASE"><span class="node-dot"></span><strong>BASE</strong><small>Command Post</small></div>
+          <div class="node alfa" id="node-HELI-ALFA"><span class="node-dot"></span><strong>HELI-ALFA</strong><small>Primary Relay</small></div>
+          <div class="node bravo" id="node-HELI-BRAVO"><span class="node-dot"></span><strong>HELI-BRAVO</strong><small>Target Node</small></div>
+          <div class="node charlie" id="node-HELI-CHARLIE"><span class="node-dot"></span><strong>HELI-CHARLIE</strong><small>Backup Relay</small></div>
+        </div>
+      </section>
+
+      <aside class="side-panel">
+        <section class="panel">
+          <h2>Operator actions</h2>
+          <div class="button-grid">
+            <button data-action="nominal">Load Nominal</button>
+            <button data-action="failure">Simulate Failure</button>
+            <button data-action="critical">Load Critical</button>
+            <button data-action="ecmp">Load ECMP</button>
+            <button data-action="restore">Restore Primary</button>
+            <button data-refresh="true">Refresh</button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Active path</h2>
+          <div class="path-box" id="active-path">Loading...</div>
+          <div class="metrics">
+            <div><span>Target</span><strong id="target">--</strong></div>
+            <div><span>Next-hop</span><strong id="next-hop">--</strong></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>OSPF neighbors</h2>
+          <div id="neighbors" class="neighbors-list">Loading...</div>
+        </section>
+
+        <section class="panel">
+          <h2>Validation checks</h2>
+          <div id="checks" class="checks-list">Loading...</div>
+        </section>
+      </aside>
+    </section>
+  </main>
+
+  <script src="/static/dashboard.js"></script>
+</body>
+</html>
